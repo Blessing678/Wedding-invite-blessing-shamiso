@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blessing & Shamiso Wedding</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: #f9f7f3;
+    color: blue;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+  }
+  .pattern-bar {
+    height: 60px;
+    background: repeating-linear-gradient(
+      45deg,
+      #1a1a1a,
+      #1a1a1a 10px,
+      #d4af37 10px,
+      #d4af37 20px,
+      #c45c3b 20px,
+      #c45c3b 30px
+    );
+  }
+  .section {
+    padding: 40px 30px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: normal;
+    margin: 10px 0;
+  }
+  h2 {
+    font-size: 24px;
+    color: #2c5f5f;
+    margin: 20px 0 10px;
+  }
+  .date {
+    color: #c45c3b;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin: 15px 0 30px;
+  }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+  }
+  .countdown div {
+    text-align: center;
+  }
+  .countdown .num {
+    font-size: 32px;
+    font-weight: bold;
+  }
+  .countdown .label {
+    font-size: 12px;
+    color: #d4af37;
+    text-transform: uppercase;
+  }
+  .label-title {
+    font-size: 11px;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 15px;
+  }
+  .quote-box {
+    background: green;
+    color: white;
+    padding: 40px 30px;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .quote-box .verse {
+    color: #d4af37;
+    font-style: normal;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+  .rsvp-form input, .rsvp-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  .rsvp-btn {
+    background: #25d366;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 4px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .rsvp-btn:hover {
+    background: #22c55e;
+  }
+  .footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="pattern-bar"></div>
+    
+    <div class="section">
+      <p style="font-size: 12px; letter-spacing: 2px; color: #666;">WE CELEBRATE THE UNION OF</p>
+      <h1>Blessing & Shamiso</h1>
+      <p style="font-size: 24px; color: #c45c3b;">&</p>
+      <div class="date">23 JULY 2026</div>
+      
+      <div class="countdown" id="countdown">
+        <div><div class="num" id="days">00</div><div class="label">Days</div></div>
+        <div><div class="num" id="hrs">00</div><div class="label">Hrs</div></div>
+        <div><div class="num" id="min">00</div><div class="label">Min</div></div>
+        <div><div class="num" id="sec">00</div><div class="label">Sec</div></div>
+      </div>
+    </div>
+
+    <div class="section" style="background: #fafafa;">
+      <h2>The Celebration</h2>
+      <div class="label-title">TIME</div>
+      <p>12:00 PM</p>
+      
+      <div class="label-title">VENUE</div>
+      <p>Newfields, Athlone</p>
+      
+      <div class="label-title">DRESS CODE</div>
+      <p>White</p>
+    </div>
+
+    <div class="quote-box">
+      "So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate."
+      <div class="verse">MATTHEW 19:6</div>
+    </div>
+
+    <div class="section">
+      <h2>Gifts & Well Wishes</h2>
+      <p>We are incredibly grateful to celebrate this special day with you. In place of a traditional registry, we kindly welcome gift vouchers from any store. Thank you for your love and generosity.</p>
+    </div>
+
+    <div class="section" style="background: #fafafa;">
+      <h2>Will you join us?</h2>
+      <form class="rsvp-form" onsubmit="sendWhatsApp(); return false;">
+        <div class="label-title" style="text-align: left;">YOUR NAME</div>
+        <input type="text" id="name" placeholder="Enter your name" required>
+        
+        <div class="label-title" style="text-align: left;">NOTE FOR THE COUPLE</div>
+        <textarea id="note" rows="3" placeholder="e.g. Can't wait!"></textarea>
+        
+        <button type="submit" class="rsvp-btn">RSVP VIA WHATSAPP</button>
+      </form>
+    </div>
+
+    <div class="footer">
+      <p>For more information contact at 063 801 0653</p>
+      <p class="signature">With love, Mr Mutemi & Mrs Dube    </p>
+    </div>
+    
+    <div class="pattern-bar"></div>
+  </div>
+
+<script>
+  // Countdown timer
+  const weddingDate = new Date("July 23, 2026 12:00:00").getTime();
+  setInterval(function() {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+    
+    document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById("hrs").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    document.getElementById("min").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById("sec").innerHTML = Math.floor((distance % (1000 * 60)) / 1000);
+  }, 1000);
+
+  // WhatsApp RSVP
+  function sendWhatsApp() {
+    const name = document.getElementById("name").value;
+    const note = document.getElementById("note").value;
+    const message = `Hi Blessing & Shamiso!%0AName: ${name}%0AMessage: ${note}`;
+    window.open(`https://wa.me/27614997855?text=${message}`, '_blank');
+  }
+</script>
+</body>
+</html>
